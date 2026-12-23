@@ -6,19 +6,20 @@
   "use strict";
   var LS_KEY = "final-war-plus-v1";
   var CLS = {
-    warrior: { name: "戰士", icon: "⚔", ult: "不屈壁壘", gear: "分層板甲＋裙甲、疊層護肩鉚釘、盾面紋章金邊、長劍刃口高光同握柄纏繩" },
-    scout: { name: "遊俠", icon: "🏹", ult: "獵手專注", gear: "皮甲縫線、箭袋同藥水瓶、長弓握柄纏繩、金屬弓梢同箭羽條紋" },
-    sorcerer: { name: "魔導師", icon: "🔮", ult: "奧術裂隙", gear: "長袍花邊、魔法書、法杖寶石爪托同杖身金屬環" },
-    fencer: { name: "拳鬥士", icon: "👊", ult: "影襲連打", gear: "金屬拳套指節飾、輕甲綁帶同披風擺動分束" }
+    warrior: { name: "戰士", icon: "⚔", ult: "不屈壁壘", gear: "Quaternius Warrior：劍盾重甲、肩甲分件，國色披風同肩布分敵我" },
+    scout: { name: "遊俠", icon: "🏹", ult: "獵手專注", gear: "Quaternius Ranger：兜帽斗篷、長弓加箭袋，國色披風同肩布分敵我" },
+    sorcerer: { name: "魔導師", icon: "🔮", ult: "奧術裂隙", gear: "Quaternius Wizard：尖帽長袍、水晶法杖，國色披風同肩布分敵我" },
+    fencer: { name: "拳鬥士", icon: "👊", ult: "影襲連打", gear: "Quaternius Monk：徒手武僧、布衣綁帶，國色披風同肩布分敵我" },
+    rogue: { name: "盜賊", icon: "🗡", ult: "暗影絕殺", gear: "Quaternius Rogue：兜帽皮甲、雙匕首，國色披風同肩布分敵我" },
+    cleric: { name: "牧師", icon: "✨", ult: "神聖領域", gear: "Quaternius Cleric：聖袍法杖、治療護盾支援，國色披風同肩布分敵我" }
   };
   var RULE_DEFS = [
     { key: "length", title: "⏱ 比賽長度", opts: [["short", "短場", "6 分鐘"], ["standard", "標準", "10 分鐘（現行）"], ["long", "長場", "15 分鐘"]] },
     { key: "crystal", title: "💎 水晶產量", opts: [["low", "低", "0.6× 獲得"], ["standard", "標準", "1×（現行）"], ["high", "高", "1.6× 獲得"]] },
-    { key: "npc", title: "🤖 NPC 強度", opts: [["weak", "弱", "血／攻 0.75×"], ["standard", "標準", "1×（現行）"], ["strong", "強", "血／攻 1.3×"]] },
-    { key: "raid", title: "🐉 Raid 難度", opts: [["easy", "簡單", "Boss 血0.7× 攻0.8×"], ["standard", "標準", "1×（現行）"], ["hard", "困難", "Boss 血1.45× 攻1.3×"]] }
+    { key: "npc", title: "🤖 NPC 強度", opts: [["weak", "弱", "血／攻 0.75×"], ["standard", "標準", "1×（現行）"], ["strong", "強", "血／攻 1.3×"]] }
   ];
   function defaultSettings() {
-    return { hand: "right", btnScale: 1, dirSound: true, rules: { length: "standard", crystal: "standard", npc: "standard", raid: "standard" } };
+    return { hand: "right", btnScale: 1, camSens: 1, dirSound: true, rules: { length: "standard", crystal: "standard", npc: "standard" } };
   }
   function loadSettings() {
     var d = defaultSettings();
@@ -29,6 +30,7 @@
         if (p && typeof p === "object") {
           if (p.hand === "left" || p.hand === "right") d.hand = p.hand;
           if ([0.85, 1, 1.18].indexOf(p.btnScale) >= 0) d.btnScale = p.btnScale;
+          if ([0.75, 1, 1.3].indexOf(p.camSens) >= 0) d.camSens = p.camSens;
           if (typeof p.dirSound === "boolean") d.dirSound = p.dirSound;
           if (p.rules) for (var i = 0; i < RULE_DEFS.length; i++) {
             var k = RULE_DEFS[i].key;
@@ -43,8 +45,10 @@
   function saveSettings() {
     try { localStorage.setItem(LS_KEY, JSON.stringify(settings)); } catch (e) { /* ignore */ }
     window.__fwRules = Object.assign({}, settings.rules);
+    window.__fwCamSens = settings.camSens;
   }
   window.__fwRules = Object.assign({}, settings.rules);
+  window.__fwCamSens = settings.camSens;
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -186,7 +190,7 @@
         settings.rules[d.key] = v; saveSettings(); openRules(); updateChip();
       }, guest);
     });
-    panel.appendChild(el("p", "fwp-note", "今場規則：" + rulesSummary(shown) + "。水晶產量影響採集同擊殺水晶獎勵；NPC 強度影響雙方 NPC 血／攻（真人英雄不受影響）；Raid 難度影響 Boss 同魔物。" + (guest
+    panel.appendChild(el("p", "fwp-note", "今場規則：" + rulesSummary(shown) + "。水晶產量影響採集同擊殺水晶獎勵；NPC 強度影響雙方 NPC 血／攻（真人英雄不受影響）。" + (guest
       ? "如果開局前變返「未同步」，即係未收到房主最新規則，開局以房主設定為準。"
       : "客人畫面見到呢套先算同步到；佢顯示「未同步」就即係未收到。連線同步未經多機真人實測。")));
   }
@@ -198,6 +202,9 @@
     });
     segGroup(panel, "🔘 掣大小", [[0.85, "細", "0.85×"], [1, "中", "1×（現行）"], [1.18, "大", "1.18×"]], settings.btnScale, function (v) {
       settings.btnScale = v; saveSettings(); openSettings();
+    });
+    segGroup(panel, "🎥 自由視角靈敏度", [[0.75, "慢", "0.75×"], [1, "中", "1×（現行）"], [1.3, "快", "1.3×"]], settings.camSens, function (v) {
+      settings.camSens = v; saveSettings(); openSettings();
     });
     var g = el("div", "fwp-group");
     g.appendChild(el("h3", null, "🔊 方向性音效提示"));
@@ -217,7 +224,7 @@
     });
     g.appendChild(test);
     panel.appendChild(g);
-    panel.appendChild(el("p", "fwp-note", "佈局、掣大小同音效開關會記住，下次入嚟自動套用。方向音效音量跟事發距離，戴耳機最清楚；同大廳 🔊 音效開關分開計。"));
+    panel.appendChild(el("p", "fwp-note", "佈局、掣大小、自由視角靈敏度同音效開關會記住，下次入嚟自動套用。拖動戰場時畫面跟手指方向轉，鬆手停喺嗰個角度。方向音效音量跟事發距離，戴耳機最清楚；同大廳 🔊 音效開關分開計。"));
   }
 
   /* ---------- preview room ---------- */
@@ -234,7 +241,7 @@
   }
   function openPreview() {
     var panel = openModal("👁 裝備近距離預覽間");
-    panel.appendChild(el("p", "fwp-sub", "用返戰場同一套精細 Q 版建模近鏡睇盔甲武器分件。拖動旋轉、雙指或滑桿拉近拉遠；關閉返大廳，唔影響選角同存檔。"));
+    panel.appendChild(el("p", "fwp-sub", "用返戰場同一套 Quaternius GLB 模型（CC0）近鏡睇盔甲武器分件，待機動畫播放中。拖動旋轉、雙指或滑桿拉近拉遠；關閉返大廳，唔影響選角同存檔。"));
     var choice = savedChoice();
     var curCls = choice.cls, curNation = choice.nation;
     var stage = el("div", "fwp-stage");
@@ -246,7 +253,7 @@
     var zOut = el("button", null, "－"); zOut.type = "button"; zOut.setAttribute("aria-label", "拉遠");
     var zIn = el("button", null, "＋"); zIn.type = "button"; zIn.setAttribute("aria-label", "拉近");
     var slider = document.createElement("input");
-    slider.type = "range"; slider.min = "5"; slider.max = "22"; slider.step = "0.1"; slider.value = "12";
+    slider.type = "range"; slider.min = "4"; slider.max = "34"; slider.step = "0.1"; slider.value = "24";
     slider.setAttribute("aria-label", "預覽距離");
     var spinBtn = el("button", null, "⟳"); spinBtn.type = "button"; spinBtn.setAttribute("aria-label", "自動旋轉開關");
     zoomRow.appendChild(zOut); zoomRow.appendChild(slider); zoomRow.appendChild(zIn); zoomRow.appendChild(spinBtn);
@@ -254,7 +261,7 @@
 
     var T = window.__fwPlus3D;
     var renderer = null, scene = null, camera = null, holder = null, raf = 0, disposed = false;
-    var rotY = 4.3, dist = 17, autoSpin = true, dragging = false;
+    var rotY = -0.85, dist = 20, autoSpin = true, dragging = false;
     function buildFigure() {
       if (!T || !scene) return;
       if (holder) { scene.remove(holder); holder = null; }
@@ -275,8 +282,8 @@
         stage.appendChild(renderer.domElement);
         scene = new T.Scene();
         camera = new T.Camera(40, 1, 0.1, 120);
-        scene.add(new T.Hemi(0xcfe8ff, 0x8a6a42, 1.05));
-        var sun = new T.Dir(0xfff2d8, 2.4); sun.position.set(6, 12, 8); scene.add(sun);
+        scene.add(new T.Hemi(0xeaf4ff, 0x9a7a52, 1.7));
+        var sun = new T.Dir(0xfff2d8, 3.0); sun.position.set(6, 12, 8); scene.add(sun);
         var fill = new T.Dir(0xbfe0ff, 0.9); fill.position.set(-8, 5, -6); scene.add(fill);
         var ground = new T.Mesh(new T.Circle(4.6, 40), new T.Basic({ color: 0xfff6d8, transparent: true, opacity: 0.55 }));
         ground.rotation.x = -Math.PI / 2; ground.position.y = 0.02; scene.add(ground);
@@ -292,10 +299,10 @@
           if (disposed) return;
           raf = requestAnimationFrame(loop);
           var dt = Math.min(0.05, (now - last) / 1000); last = now;
-          if (autoSpin && !dragging) rotY += dt * 0.4;
+          if (autoSpin && !dragging) rotY += dt * 0.25;
           if (holder) holder.rotation.y = rotY;
-          camera.position.set(0, 4.6, dist);
-          camera.lookAt(0, 3.35, 0);
+          camera.position.set(0, 4.8, dist);
+          camera.lookAt(0, 3.3, 0);
           renderer.render(scene, camera);
         };
         raf = requestAnimationFrame(loop);
@@ -312,10 +319,10 @@
       }
     }
     function setDist(v) {
-      dist = Math.max(7, Math.min(24, v));
-      slider.value = String(29 - dist);
+      dist = Math.max(10, Math.min(40, v));
+      slider.value = String(44 - dist);
     }
-    slider.addEventListener("input", function () { setDist(29 - parseFloat(slider.value)); });
+    slider.addEventListener("input", function () { setDist(44 - parseFloat(slider.value)); });
     zIn.addEventListener("click", function () { setDist(dist - 1.6); });
     zOut.addEventListener("click", function () { setDist(dist + 1.6); });
     spinBtn.addEventListener("click", function () { autoSpin = !autoSpin; spinBtn.style.opacity = autoSpin ? "1" : "0.45"; });
@@ -658,19 +665,17 @@
   function recordChart(state) {
     if (state !== chartState) {
       chartState = state; chartSamples = []; lastSampleAt = -10;
-      chartMode = state.raid ? "raid" : "war";
+      chartMode = "war";
     }
     if (state.time - lastSampleAt < 1 && chartSamples.length) return;
     lastSampleAt = state.time;
     var base0 = state.buildings.filter(function (b) { return b.kind === "base" && b.team === 0; })[0];
     var base1 = state.buildings.filter(function (b) { return b.kind === "base" && b.team === 1; })[0];
-    var boss = state.units.filter(function (u) { return u.team === 1 && u.isBeast && u.maxHp >= 5000 && !u.dead; })
-      .sort(function (a, b) { return b.maxHp - a.maxHp; })[0];
     chartSamples.push({
       t: Math.round(state.time * 10) / 10,
       b0: base0 ? Math.max(0, base0.hp / base0.maxHp * 100) : 0,
-      b1: state.raid ? (boss ? Math.max(0, boss.hp / boss.maxHp * 100) : 0) : (base1 ? Math.max(0, base1.hp / base1.maxHp * 100) : 0),
-      bossStage: state.raid ? (state.raidStage || 1) : 0,
+      b1: base1 ? Math.max(0, base1.hp / base1.maxHp * 100) : 0,
+      bossStage: 0,
       c0: state.crystals[0] || 0,
       c1: state.crystals[1] || 0
     });
@@ -713,19 +718,9 @@
       ctx.setLineDash([]);
     }
     line("b0", "#38bdf8", false, 100);
-    line("b1", chartMode === "raid" ? "#c084fc" : "#fb923c", false, 100);
+    line("b1", "#fb923c", false, 100);
     line("c0", "#22d3ee", true, cMax);
-    if (chartMode !== "raid") line("c1", "#f472b6", true, cMax);
-    if (chartMode === "raid") {
-      var stage2 = chartSamples.filter(function (s) { return s.bossStage === 2; })[0];
-      if (stage2) {
-        var x2 = padL + stage2.t / tMax * iw;
-        ctx.strokeStyle = "rgba(192,132,252,0.8)"; ctx.lineWidth = 1.6;
-        ctx.beginPath(); ctx.moveTo(x2, padT); ctx.lineTo(x2, padT + ih); ctx.stroke();
-        ctx.fillStyle = "#e9d5ff"; ctx.textAlign = "left";
-        ctx.fillText("🐉大Boss", Math.min(x2 + 4, W - 62), padT + 12);
-      }
-    }
+    line("c1", "#f472b6", true, cMax);
   }
   function injectChart(dialog) {
     if (!dialog || dialog.querySelector(".fwp-chart-wrap")) return;
@@ -738,14 +733,10 @@
       var canvas = document.createElement("canvas");
       canvas.width = 640; canvas.height = 300;
       canvas.setAttribute("role", "img");
-      canvas.setAttribute("aria-label", chartMode === "raid"
-        ? "戰局曲線：我方據點 HP、Boss HP 同隊伍水晶隨時間變化"
-        : "戰局曲線：雙方據點 HP 同水晶隨時間變化");
+      canvas.setAttribute("aria-label", "戰局曲線：雙方據點 HP 同水晶隨時間變化");
       wrap.appendChild(canvas);
       var legend = el("div", "fwp-chart-legend");
-      var items = chartMode === "raid"
-        ? [["#38bdf8", "我方據點 HP%"], ["#c084fc", "Boss HP%"], ["#22d3ee", "隊伍水晶（虛線）"]]
-        : [["#38bdf8", "我方據點 HP%"], ["#fb923c", "敵方據點 HP%"], ["#22d3ee", "我方水晶（虛線）"], ["#f472b6", "敵方水晶（虛線）"]];
+      var items = [["#38bdf8", "我方據點 HP%"], ["#fb923c", "敵方據點 HP%"], ["#22d3ee", "我方水晶（虛線）"], ["#f472b6", "敵方水晶（虛線）"]];
       items.forEach(function (it) {
         var sp = el("span", null, it[1]);
         sp.style.setProperty("--c", it[0]);
@@ -792,7 +783,7 @@
     if (!dialog || dialog.querySelector(".fwp-pause-settings")) return;
     var panel = dialog.querySelector(".retro-panel");
     if (!panel) return;
-    var btn = el("button", "retro-btn fwp-pause-settings", "⚙ 操作設定（左右手／掣大小／方向音效）");
+    var btn = el("button", "retro-btn fwp-pause-settings", "⚙ 操作設定（左右手／掣大小／鏡頭／方向音效）");
     btn.type = "button";
     btn.style.cssText = "margin-top:.5rem;width:100%;padding:.75rem 1rem;font-weight:900;color:#fff;background:linear-gradient(180deg,#2dd4bf,#0f766e);border-radius:12px";
     btn.addEventListener("click", openSettings);

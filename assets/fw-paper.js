@@ -68,7 +68,7 @@
       if (!attr || attr.itemSize < 3) return;
       var arr = attr.array;
       for (var i = 0; i < arr.length; i += attr.itemSize) {
-        var c = paperRGB(arr[i], arr[i + 1], arr[i + 2], 0.78, 0.07, 26);
+        var c = paperRGB(arr[i], arr[i + 1], arr[i + 2], 0.82, 0.05, 36);
         arr[i] = c[0]; arr[i + 1] = c[1]; arr[i + 2] = c[2];
       }
       attr.needsUpdate = true;
@@ -229,21 +229,21 @@
           var i = (y * W + x) * 4;
           var r = d[i] / 255, g = d[i + 1] / 255, b = d[i + 2] / 255;
           var lum = 0.299 * r + 0.587 * g + 0.114 * b;
-          r = lum + (r - lum) * 0.8;
-          g = lum + (g - lum) * 0.8;
-          b = lum + (b - lum) * 0.8;
+          r = lum + (r - lum) * 0.86;
+          g = lum + (g - lum) * 0.86;
+          b = lum + (b - lum) * 0.86;
           /* 水彩暈染：低頻斑駁 */
           var blotch = blotches[brow + (x >> 3)];
-          r = (r + (PAPER[0] - r) * 0.08) * blotch * 1.02;
-          g = (g + (PAPER[1] - g) * 0.08) * blotch;
-          b = (b + (PAPER[2] - b) * 0.08) * blotch * 0.955;
+          r = (r + (PAPER[0] - r) * 0.055) * blotch * 1.02;
+          g = (g + (PAPER[1] - g) * 0.055) * blotch;
+          b = (b + (PAPER[2] - b) * 0.055) * blotch * 0.955;
           /* 色階分段（平塗感） */
-          var steps = 15;
+          var steps = 30;
           r = Math.round(r * steps) / steps;
           g = Math.round(g * steps) / steps;
           b = Math.round(b * steps) / steps;
           /* 紙紋顆粒 */
-          var grain = ((((x * 374761393 + y * 668265263) >> 13) & 255) / 255 - 0.5) * 0.055;
+          var grain = ((((x * 374761393 + y * 668265263) >> 13) & 255) / 255 - 0.5) * 0.034;
           d[i] = clamp((r + grain) * 255, 0, 255);
           d[i + 1] = clamp((g + grain) * 255, 0, 255);
           d[i + 2] = clamp((b + grain) * 255, 0, 255);
@@ -262,8 +262,8 @@
 
     /* 2) 等高線墨線（山體勾邊，唔改高度） */
     try {
-      ctx.strokeStyle = "rgba(74,56,38,0.3)";
-      ctx.lineWidth = Math.max(1, 1.6 * sx);
+      ctx.strokeStyle = "rgba(74,56,38,0.15)";
+      ctx.lineWidth = Math.max(1, 1.15 * sx);
       ctx.beginPath();
       var step = 30;
       for (var gy = step; gy < world.h - step; gy += step) {
@@ -295,7 +295,7 @@
           var x0 = segs[si][0], x1 = segs[si][1];
           if (x1 - x0 < 60) continue;
           [-60, 60].forEach(function (off) {
-            ctx.strokeStyle = "rgba(74,56,38,0.38)";
+            ctx.strokeStyle = "rgba(74,56,38,0.2)";
             ctx.lineWidth = Math.max(1, 2.4 * sx);
             ctx.setLineDash([]);
             ctx.beginPath();
@@ -306,7 +306,7 @@
             }
             ctx.stroke();
           });
-          ctx.strokeStyle = "rgba(122,84,32,0.5)";
+          ctx.strokeStyle = "rgba(122,84,32,0.3)";
           ctx.lineWidth = Math.max(1, 2.6 * sx);
           ctx.setLineDash([16 * sx, 12 * sx]);
           ctx.beginPath();
@@ -321,8 +321,8 @@
     /* 4) 墨線河岸 */
     try {
       [riverL, riverR].forEach(function (bx) {
-        ctx.strokeStyle = "rgba(53,74,90,0.6)";
-        ctx.lineWidth = Math.max(1.2, 3.4 * sx);
+        ctx.strokeStyle = "rgba(53,74,90,0.3)";
+        ctx.lineWidth = Math.max(1, 2.1 * sx);
         ctx.beginPath();
         for (var py = 30; py <= world.h - 30; py += 42) {
           var wob2 = Math.sin(py * 0.014 + bx) * 4;
@@ -361,7 +361,7 @@
         }
         /* 白色波紋筆觸 */
         for (var w = 0; w < 12; w++) {
-          ctx.strokeStyle = "rgba(251,246,233," + (0.4 + rnd() * 0.4) + ")";
+          ctx.strokeStyle = "rgba(251,246,233," + (0.24 + rnd() * 0.3) + ")";
           ctx.lineWidth = 1.6 + rnd() * 2.2;
           ctx.lineCap = "round";
           ctx.beginPath();

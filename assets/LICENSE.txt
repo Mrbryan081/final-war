@@ -1,0 +1,36 @@
+------------------------------------------------------
+LowPoly Models by @Quaternius
+Consider supporting me on Patreon, even $1 helps me a lot!
+
+https://www.patreon.com/quaternius
+-------------------------------------------------------
+
+License:
+CC0 1.0 Universal (CC0 1.0) 
+Public Domain Dedication
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+--------------------------------------------------------------------
+FINAL WAR summon + environment models (added 2026-12-23)
+--------------------------------------------------------------------
+All of the following are Quaternius models released under CC0 1.0
+Universal (public domain dedication); attribution is not required and
+is kept here as provenance. The CC0 1.0 legal text above applies.
+
+- ChimeraWolf.glb — "Wolf" from Quaternius "Ultimate Animated Animals"
+  (via the author's Poly Pizza upload), recolored tawny; lion mane,
+  goat head/horns, snake tail and wings are procedural parts added in
+  code (assets/fw-summons.js), not part of the original model.
+- FireDragon.glb — "Dragon" from Quaternius "Ultimate Monsters"
+  (via the author's Poly Pizza upload), recolored fiery red/gold.
+- EnvTreeA/EnvTreeB/EnvPine/EnvBush/EnvRock/EnvRockB/EnvGrass/
+  EnvFlower/EnvFern/EnvPlant/EnvPebble .glb — pieces from Quaternius
+  "Stylized Nature MegaKit" (Standard, free) itch.io pack.
+- EnvWall/EnvWallDoor/EnvWallWindow/EnvRoof/EnvFence/EnvWagon/
+  EnvCrate/EnvChimney/EnvFloor .glb — pieces from Quaternius
+  "Medieval Village MegaKit" (Standard, free) itch.io pack.
+
+Environment pieces were converted from glTF to single-file GLB,
+textures downscaled to 256px and normal/roughness maps dropped;
+geometry is otherwise the authors' original work under CC0 1.0.
