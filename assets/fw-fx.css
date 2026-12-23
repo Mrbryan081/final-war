@@ -1,0 +1,243 @@
+/* FINAL WAR — 特效試行層（原創 vanilla，MIT、零依賴；只改視覺/互動）
+   載入次序喺 fw-paper.css 之後。紙感配色：金／朱紅／靛藍水彩，唔用霓虹。
+   1 邊框光束（只限一個主掣）2 果凍按壓 3 印章彈出 4 聚光卡
+   5 滑動數字 6 思考光球 7 冷卻完成墨圈＋五國卡/玩法設定水彩平塗修正 */
+
+/* ---------- 修正膠感：五國卡低光澤水彩平塗＋紙紋＋墨線 ---------- */
+.fw-nation{
+  filter:none;
+  color:#fbf6e9;
+  text-shadow:0 1px 2px rgba(51,38,26,.55);
+  box-shadow:3px 4px 0 rgba(51,38,26,.35),inset 0 -16px 20px rgba(51,38,26,.24),inset 0 12px 16px rgba(251,246,233,.16)!important;
+}
+.fw-nation:nth-child(1){background:var(--grain),radial-gradient(120% 90% at 28% 12%,rgba(251,246,233,.22),rgba(251,246,233,0) 55%),linear-gradient(180deg,#c8503c,#a83a2a)!important}
+.fw-nation:nth-child(2){background:var(--grain),radial-gradient(120% 90% at 28% 12%,rgba(251,246,233,.22),rgba(251,246,233,0) 55%),linear-gradient(180deg,#5d8fb8,#43719c)!important}
+.fw-nation:nth-child(3){background:var(--grain),radial-gradient(120% 90% at 28% 12%,rgba(251,246,233,.22),rgba(251,246,233,0) 55%),linear-gradient(180deg,#6d9a58,#4f7a40)!important}
+.fw-nation:nth-child(4){background:var(--grain),radial-gradient(120% 90% at 28% 12%,rgba(251,246,233,.22),rgba(251,246,233,0) 55%),linear-gradient(180deg,#8a76b0,#6d5896)!important}
+.fw-nation:nth-child(5){background:var(--grain),radial-gradient(120% 90% at 28% 12%,rgba(251,246,233,.22),rgba(251,246,233,0) 55%),linear-gradient(180deg,#6fa8b4,#4f8896)!important}
+.fw-nation{background-size:180px 180px,100% 100%,100% 100%!important}
+.fw-nation>span:first-child{
+  background:rgba(251,246,233,.9);
+  border:2px solid rgba(51,38,26,.6);
+  box-shadow:1px 2px 0 rgba(51,38,26,.35);
+  text-shadow:none;
+}
+.fw-nation[aria-checked="true"]{filter:none}
+
+/* ---------- 修正膠感：玩法／設定（＋聲音）掣水彩平塗 ---------- */
+.fw-head-actions>button{filter:none;color:#fbf6e9}
+.fw-head-actions>button:nth-child(1){
+  background:var(--grain),linear-gradient(180deg,#c98a3d,#a96f2a)!important;
+  background-size:180px 180px,100% 100%!important;
+}
+.fw-head-actions>button:nth-child(2){
+  background:var(--grain),linear-gradient(180deg,#5d8a7a,#46705f)!important;
+  background-size:180px 180px,100% 100%!important;
+}
+.fw-head-actions>button:nth-child(3){
+  background:var(--grain),linear-gradient(180deg,#5d4a33,#453322)!important;
+  background-size:180px 180px,100% 100%!important;
+}
+
+/* ---------- 1. 邊框光束：永遠只得一個主掣（下一步／開始遊戲） ---------- */
+@property --fx-beam-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+.fw-next-btn,.fw-cta.shine-host{position:relative;isolation:isolate}
+.fw-next-btn::before,.fw-cta.shine-host::before{
+  content:"";position:absolute;inset:1px;z-index:2;pointer-events:none;
+  border-radius:inherit;padding:4px;
+  background:conic-gradient(from var(--fx-beam-angle),
+    rgba(217,164,65,0) 0deg,rgba(217,164,65,0) 198deg,
+    rgba(217,164,65,.28) 252deg,#e8bc5a 302deg,#fff3cf 338deg,
+    rgba(199,62,46,.95) 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+  animation:fx-beam-spin 2.8s linear infinite;
+  filter:drop-shadow(0 0 5px rgba(232,188,90,.75));
+}
+@keyframes fx-beam-spin{to{--fx-beam-angle:360deg}}
+/* 未學普攻被擋／等房主時光束放慢變淡，唔搶眼 */
+.fw-next-btn.fw-next-blocked::before,.fw-cta.shine-host:disabled::before{
+  animation-duration:6.5s;opacity:.45;
+}
+/* 去走舊版高光掃光（膠感＋第二個 accent），::after 留俾等待光球 */
+.fw-cta.shine-host::after{content:none;animation:none;background:none}
+
+/* ---------- 2. 果凍按壓（scale 屬性，唔同 transform 打架） ---------- */
+@keyframes fx-jelly{
+  0%{scale:1 1}
+  18%{scale:.93 .9}
+  38%{scale:1.045 1.03}
+  58%{scale:.985 1.008}
+  78%{scale:1.015 .995}
+  100%{scale:1 1}
+}
+.fx-jelly-pop{animation:fx-jelly .5s ease-out}
+
+/* ---------- 3. 印章：已選卡角朱紅「選」＋彈出蓋印 ---------- */
+.fw-nation[aria-checked="true"]::after{
+  content:"選";position:absolute;top:.28rem;right:.22rem;z-index:2;
+  width:1.4rem;height:1.4rem;display:grid;place-items:center;
+  font-family:var(--calligraphy);font-size:.85rem;font-weight:900;color:#fbf6e9;
+  background:var(--grain),linear-gradient(145deg,#d1503c,var(--vermillion-deep));
+  background-size:180px 180px,100% 100%;
+  border:2px solid rgba(251,246,233,.75);
+  border-radius:18% 8% 16% 10%/10% 16% 8% 18%;
+  box-shadow:2px 2px 0 rgba(51,38,26,.4),0 0 0 3px rgba(199,62,46,.22);
+  transform:rotate(6deg);text-shadow:none;pointer-events:none;
+}
+.fw-choice.bg-zinc-700::after{z-index:2}
+.fx-stamp-pop{
+  position:fixed;z-index:300;width:46px;height:46px;margin:-23px 0 0 -23px;
+  display:grid;place-items:center;pointer-events:none;
+  font-family:var(--calligraphy);font-size:1.45rem;font-weight:900;color:#fbf6e9;
+  background:var(--grain),linear-gradient(145deg,#d1503c,var(--vermillion-deep));
+  background-size:180px 180px,100% 100%;
+  border:2.5px solid rgba(251,246,233,.8);
+  border-radius:18% 8% 16% 10%/10% 16% 8% 18%;
+  box-shadow:2px 3px 0 rgba(51,38,26,.45),0 0 0 6px rgba(199,62,46,.2),0 0 22px 6px rgba(199,62,46,.35);
+  animation:fx-stamp-in .9s ease-out forwards;
+}
+@keyframes fx-stamp-in{
+  0%{transform:scale(2.4) rotate(-14deg);opacity:0;filter:blur(2.5px)}
+  32%{transform:scale(.92) rotate(4deg);opacity:1;filter:blur(0)}
+  48%{transform:scale(1.06) rotate(6deg);opacity:1}
+  62%{transform:scale(1) rotate(6deg);opacity:1}
+  82%{transform:scale(1) rotate(6deg);opacity:1}
+  100%{transform:scale(1) translateY(-5px) rotate(6deg);opacity:0}
+}
+
+/* ---------- 4. 聚光卡：暖色聚光跟手指 ---------- */
+.fw-nation>span,.fw-choice>*{position:relative;z-index:1}
+.fw-nation::before,.fw-choice::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  border-radius:inherit;
+  background:radial-gradient(125px circle at var(--fx-mx,50%) var(--fx-my,50%),
+    rgba(255,222,150,.55),rgba(255,205,120,.22) 45%,rgba(255,205,120,0) 70%);
+  opacity:0;transition:opacity .25s ease;
+}
+.fw-nation.fx-spot-on::before,.fw-choice.fx-spot-on::before{opacity:1}
+
+/* ---------- 5. 滑動數字：水晶／技能點變化跳動 ---------- */
+@keyframes fx-num-up{
+  0%{translate:0 7px;scale:1.28;color:#f3d27a}
+  55%{translate:0 -2px;scale:1.06}
+  100%{translate:0 0;scale:1}
+}
+@keyframes fx-num-down{
+  0%{translate:0 -7px;scale:1.28;color:#f0a08e}
+  55%{translate:0 2px;scale:1.06}
+  100%{translate:0 0;scale:1}
+}
+.fx-num-up{display:inline-block;animation:fx-num-up .45s ease-out}
+.fx-num-down{display:inline-block;animation:fx-num-down .45s ease-out}
+
+/* ---------- 6. 思考光球：三粒水彩光球跳動 ---------- */
+.fx-orbs{display:flex;gap:.55rem;justify-content:center;margin-top:1rem}
+.fx-orbs i{
+  width:15px;height:15px;display:block;
+  border-radius:46% 54% 52% 48%/52% 46% 54% 48%;
+  border:1.5px solid rgba(74,56,38,.55);
+  box-shadow:1px 2px 0 rgba(51,38,26,.3);
+  animation:fx-orb-bounce 1.05s ease-in-out infinite;
+}
+.fx-orbs i:nth-child(1){background:radial-gradient(circle at 36% 30%,#fbf6e9 0 20%,#d1503c 58%,#a02c20)}
+.fx-orbs i:nth-child(2){background:radial-gradient(circle at 36% 30%,#fff8e6 0 20%,#e0b45c 58%,#b9822e);animation-delay:.14s}
+.fx-orbs i:nth-child(3){background:radial-gradient(circle at 36% 30%,#fbf6e9 0 20%,#6fa3c8 58%,#43719c);animation-delay:.28s}
+@keyframes fx-orb-bounce{
+  0%,100%{translate:0 0;scale:1 .92}
+  35%{translate:0 -11px;scale:.96 1.05}
+  55%{translate:0 1px;scale:1.06 .9}
+}
+/* 等待狀態（載入／連線／等房主）：文字旁三粒光球 */
+.fx-waiting::after{
+  content:"";display:inline-block;width:52px;height:20px;margin-left:.6rem;
+  vertical-align:-4px;pointer-events:none;
+  background-image:
+    radial-gradient(circle at 38% 32%,rgba(251,246,233,.95) 0 22%,#d1503c 58%,rgba(160,44,32,.9) 78%,rgba(160,44,32,0) 84%),
+    radial-gradient(circle at 38% 32%,#fff8e6 0 22%,#e0b45c 58%,rgba(185,130,46,.9) 78%,rgba(185,130,46,0) 84%),
+    radial-gradient(circle at 38% 32%,rgba(251,246,233,.95) 0 22%,#6fa3c8 58%,rgba(67,113,156,.9) 78%,rgba(67,113,156,0) 84%);
+  background-size:14px 14px;background-repeat:no-repeat;
+  background-position:0 5px,19px 5px,38px 5px;
+  animation:fx-orbs-dots 1.05s ease-in-out infinite;
+}
+.fw-cta.shine-host.fx-waiting::after{
+  position:absolute;right:.9rem;top:50%;margin:-10px 0 0;
+  background-image:
+    radial-gradient(circle at 38% 32%,#fff 0 22%,#f3d27a 58%,rgba(217,164,65,.9) 78%,rgba(217,164,65,0) 84%),
+    radial-gradient(circle at 38% 32%,#fff 0 22%,#fbf6e9 58%,rgba(243,226,174,.9) 78%,rgba(243,226,174,0) 84%),
+    radial-gradient(circle at 38% 32%,#fff 0 22%,#a9c8dc 58%,rgba(136,180,216,.9) 78%,rgba(136,180,216,0) 84%);
+}
+@keyframes fx-orbs-dots{
+  0%,100%{background-position:0 5px,19px 5px,38px 5px}
+  16%{background-position:0 0,19px 5px,38px 5px}
+  33%{background-position:0 6px,19px 0,38px 5px}
+  50%{background-position:0 5px,19px 6px,38px 0}
+  66%{background-position:0 5px,19px 5px,38px 6px}
+  83%{background-position:0 5px,19px 5px,38px 5px}
+}
+
+/* ---------- 7. 戰鬥 HUD：冷卻完成輕彈＋墨圈擴散 ---------- */
+@keyframes fx-cd-bounce{
+  0%{scale:1}
+  30%{scale:1.14}
+  55%{scale:.96}
+  78%{scale:1.05}
+  100%{scale:1}
+}
+.fez-skill.fx-cd-pop{animation:fx-cd-bounce .6s ease-out}
+.fez-skill.fx-cd-pop::after{
+  content:"";position:absolute;inset:2px;border-radius:999px;pointer-events:none;
+  border:3.5px solid rgba(199,62,46,.9);
+  box-shadow:inset 0 0 0 2px rgba(243,210,122,.75);
+  animation:fx-ink-ring .65s ease-out forwards;
+}
+@keyframes fx-ink-ring{
+  0%{scale:.7;opacity:.95}
+  70%{opacity:.55}
+  100%{scale:1.04;opacity:0}
+}
+
+/* ---------- 尊重 prefers-reduced-motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  .fw-next-btn::before,.fw-cta.shine-host::before{animation:none;opacity:.85}
+  .fx-jelly-pop,.fx-num-up,.fx-num-down,.fez-skill.fx-cd-pop{animation:none}
+  .fez-skill.fx-cd-pop::after{animation:none;opacity:0}
+  .fx-stamp-pop{animation:fx-stamp-fade .9s ease-out forwards}
+  .fx-orbs i,.fx-waiting::after{animation:none}
+  .fw-nation::before,.fw-choice::before{transition:none}
+}
+@keyframes fx-stamp-fade{
+  0%{transform:scale(1) rotate(6deg);opacity:0}
+  25%,82%{transform:scale(1) rotate(6deg);opacity:1}
+  100%{transform:scale(1) rotate(6deg);opacity:0}
+}
+
+/* ---------- 移除隊友大招就緒燈（阻視野；只去顯示，大招/冷卻/同步照舊） ---------- */
+.fwp-lamps,.fwp-lamp-list{display:none!important}
+
+/* ---------- 8. UI 重疊修正（2026-12-23 檢查） ----------
+   a) 大廳提示條原本貼頂，會遮住玩法／設定掣 → 移去底部、避開 Space 底欄
+   b) 戰鬥底部 HUD／技能掣／搖桿只計 safe-area，喺 Space 入面俾底欄遮住
+      → 加埋 --bottom-padding（GitHub 獨立版無呢個變數，自動用 safe-area）
+   c) 技能2 同普攻掣邊位相疊、揀中國家卡放大疊住隔籬 → 拉開／收細 */
+:root{--fw-bottom-clear:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.anim-toast.z-50{
+  top:auto!important;
+  bottom:calc(var(--fw-bottom-clear) + 14px);
+  pointer-events:none;
+}
+.pb-safe{padding-bottom:calc(var(--fw-bottom-clear) + 6px)!important}
+.bottom-\[112px\]{bottom:calc(112px + var(--fw-bottom-clear))!important}
+.bottom-\[70px\]{bottom:calc(70px + var(--fw-bottom-clear))!important}
+.bottom-\[68px\]{bottom:calc(68px + var(--fw-bottom-clear))!important}
+.bottom-\[62px\]{bottom:calc(62px + var(--fw-bottom-clear))!important}
+.bottom-\[82px\]{bottom:calc(82px + var(--fw-bottom-clear))!important}
+.bottom-\[66px\]{bottom:calc(66px + var(--fw-bottom-clear))!important}
+.fwp-recall-bar{bottom:calc(148px + var(--fw-bottom-clear))}
+.fw2-cluster>.fez-skill:nth-child(3){transform:translate(-12px,-6px)}
+.fw-nation[aria-checked="true"]{transform:translateY(-2px) scale(1.01)}
+.fw-choice.bg-zinc-700{transform:translateY(-2px)}
+.fwp-modal{padding-bottom:calc(var(--fw-bottom-clear) + .6rem)}
+.fwp-panel{max-height:calc(100dvh - var(--fw-bottom-clear) - 1.2rem)}

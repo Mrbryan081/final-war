@@ -1,0 +1,424 @@
+/* FINAL WAR — 紙上荒野 Paperwild 手繪紙感風格層（只改視覺，唔改系統）
+   宣紙底、水彩暈染、墨線描邊、撕紙邊、和紙膠紙、朱紅印章。
+   載入次序喺 final-war.css / fw-plus.css 之後，覆蓋糖果泡泡風。 */
+
+:root{
+  --paper:#f6efdb;
+  --paper-2:#efe3c6;
+  --paper-3:#fbf6e9;
+  --ink:#33261a;
+  --ink-soft:#5d4a33;
+  --ink-line:#4a3826;
+  --vermillion:#c73e2e;
+  --vermillion-deep:#a02c20;
+  --indigo:#4f86b4;
+  --indigo-deep:#35648c;
+  --moss:#5d8a4e;
+  --gold-wash:#d9a441;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.24 0 0 0 0 0.18 0 0 0 0 0.1 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  --hand-radius:255px 14px 225px 14px/14px 225px 14px 255px;
+  --hand-radius-sm:125px 9px 115px 9px/9px 115px 9px 125px;
+  --calligraphy:"STKaiti","KaiTi","DFKai-SB","Songti TC","PMingLiU","Noto Serif TC",serif;
+}
+
+body{background:var(--paper);color:var(--ink)}
+
+/* 全頁紙紋顆粒（乘法混合，唔擋操作） */
+body::after{
+  content:"";position:fixed;inset:0;z-index:200;pointer-events:none;
+  background-image:var(--grain);background-size:180px 180px;
+  mix-blend-mode:multiply;opacity:.11;
+}
+
+/* ---------- 大廳：宣紙天空＋剪紙雲 ---------- */
+.fw-pregame{color:var(--ink);background:var(--paper)}
+.fw-pregame::before{
+  background:
+    radial-gradient(38% 16% at 14% 6%,rgba(251,246,233,.95) 0 55%,rgba(251,246,233,0) 72%),
+    radial-gradient(30% 13% at 82% 4%,rgba(251,246,233,.9) 0 55%,rgba(251,246,233,0) 72%),
+    radial-gradient(24% 10% at 58% 10%,rgba(251,246,233,.75) 0 55%,rgba(251,246,233,0) 72%),
+    radial-gradient(46% 26% at 50% -6%,rgba(217,164,65,.28),rgba(217,164,65,0) 70%),
+    linear-gradient(180deg,#a9c8dc 0%,#cfdde0 26%,#ece5cb 52%,#f3ead2 74%,#e9dcba 100%);
+}
+.fw-hero::before{
+  /* 水彩太陽＋墨暈，取代彩虹 */
+  top:-3.4rem;width:210px;height:210px;opacity:.9;
+  background:radial-gradient(circle,rgba(199,62,46,.85) 0 34%,rgba(217,120,70,.55) 46%,rgba(217,164,65,.28) 62%,rgba(217,164,65,0) 74%);
+  -webkit-mask-image:none;mask-image:none;
+  filter:blur(.4px);
+}
+.fw-logo{
+  font-family:var(--calligraphy);font-weight:900;color:var(--ink);
+  letter-spacing:.18em;
+  text-shadow:0 1px 0 rgba(251,246,233,.9),2px 2px 0 rgba(74,56,38,.22);
+}
+.fw-logo::after{
+  content:"戰";display:inline-grid;place-items:center;
+  width:1.55em;height:1.55em;margin-left:.45em;vertical-align:.55em;
+  font-size:.3em;letter-spacing:0;color:#fbf6e9;
+  background:linear-gradient(145deg,#d1503c,var(--vermillion-deep));
+  border-radius:18% 8% 16% 10%/10% 16% 8% 18%;
+  box-shadow:inset 0 0 0 2px rgba(251,246,233,.55),1px 2px 0 rgba(51,38,26,.35);
+  transform:rotate(4deg);
+  text-shadow:none;
+}
+.fw-ribbon{
+  /* 和紙膠紙 */
+  color:var(--ink);font-family:var(--calligraphy);font-weight:700;
+  background:linear-gradient(90deg,rgba(136,180,216,.55),rgba(169,200,220,.75) 30%,rgba(136,180,216,.6) 70%,rgba(120,168,205,.5));
+  border:none;border-radius:2px;
+  clip-path:polygon(1% 12%,4% 0,96% 4%,99% 18%,100% 82%,97% 100%,3% 96%,0 84%);
+  box-shadow:none;transform:rotate(-.8deg);
+  text-shadow:0 1px 0 rgba(251,246,233,.7);
+}
+.fw-hero-copy{
+  background:var(--grain),linear-gradient(180deg,rgba(251,246,233,.94),rgba(243,234,210,.94));
+  background-size:180px 180px,100% 100%;
+  border:2px solid var(--ink-line);border-radius:var(--hand-radius);
+  box-shadow:3px 4px 0 rgba(51,38,26,.2),8px 10px 22px rgba(74,56,38,.22);
+  backdrop-filter:none;
+}
+.fw-pennants{filter:drop-shadow(0 2px 0 rgba(51,38,26,.35))}
+.fw-pennants span{filter:saturate(.78) sepia(.18)}
+
+/* ---------- 紙卡片面板 ---------- */
+.fw-pregame .retro-panel,.retro-panel{
+  background:var(--grain),linear-gradient(180deg,rgba(251,246,233,.98),rgba(246,239,219,.98) 55%,rgba(239,227,198,.98));
+  background-size:180px 180px,100% 100%;
+  border:2.5px solid var(--ink-line);border-radius:var(--hand-radius)!important;
+  box-shadow:3px 4px 0 rgba(51,38,26,.22),7px 9px 0 rgba(239,227,198,.75),12px 16px 30px rgba(74,56,38,.26);
+  color:var(--ink);
+}
+.fw-pregame .fw-section{margin-top:1.8rem}
+.fw-pregame .fw-section-bar{
+  /* 朱紅和紙膠紙標籤 */
+  padding:.5rem 2.1rem;border:none;border-radius:2px;
+  background:linear-gradient(90deg,rgba(199,62,46,.82),rgba(209,80,60,.92) 45%,rgba(176,52,38,.85));
+  clip-path:polygon(1.5% 14%,4% 0,96% 3%,98.5% 16%,100% 80%,97% 100%,3% 97%,0 82%);
+  box-shadow:none;transform:rotate(-1.1deg);
+}
+.fw-pregame .fw-section-bar::before,.fw-pregame .fw-section-bar::after{display:none}
+.fw-section-title{
+  font-family:var(--calligraphy);letter-spacing:.14em;color:#fbf6e9;
+  text-shadow:0 1px 2px rgba(90,20,10,.65);
+}
+.fw-pregame .retro-inset,.retro-inset{
+  background:rgba(251,246,233,.72);
+  border:1.8px dashed rgba(74,56,38,.55);border-radius:var(--hand-radius-sm);
+  box-shadow:inset 0 2px 8px rgba(122,84,32,.12);
+}
+.fw-pregame .retro-title,.retro-title{
+  font-family:var(--calligraphy);color:var(--vermillion-deep);font-style:normal;
+  letter-spacing:.1em;text-shadow:0 1px 0 rgba(251,246,233,.9);
+}
+/* 深色面板入面嘅淺色字改墨色（結算／商店等非 pregame 面板） */
+.retro-panel .text-white:not(.retro-btn):not(.fw-nation){color:var(--ink)!important}
+.retro-panel .text-zinc-100,.retro-panel .text-zinc-200{color:#453322!important}
+.retro-panel .text-zinc-300{color:var(--ink-soft)!important}
+.retro-panel .text-zinc-400{color:#77644a!important}
+.retro-panel .text-zinc-500{color:#8a775c!important}
+.retro-panel .text-amber-200,.retro-panel .text-amber-300{color:#96590a!important}
+.retro-panel .text-sky-300{color:var(--indigo-deep)!important}
+.retro-panel .text-orange-300{color:#b44d12!important}
+.retro-panel .bg-white\/5{background:rgba(122,84,32,.08)!important}
+.retro-toolbar,.retro-titlebar{
+  background:var(--grain),linear-gradient(180deg,#f3ead2,#e9dcba);
+  background-size:180px 180px,100% 100%;
+  border-color:var(--ink-line);color:var(--ink);
+}
+.retro-slot,.warehouse-cell{
+  background:rgba(251,246,233,.8);border:2px solid rgba(74,56,38,.6);
+  border-radius:var(--hand-radius-sm);box-shadow:inset 0 2px 6px rgba(122,84,32,.16);
+}
+.card-frame-gold{border:2.5px solid var(--gold-wash)!important;box-shadow:0 0 0 1.5px var(--ink-line),3px 4px 0 rgba(51,38,26,.25)!important}
+.card-frame-black{border:2.5px solid var(--ink)!important;box-shadow:3px 4px 0 rgba(51,38,26,.3)!important}
+.chain-link{border-color:var(--ink-soft);box-shadow:1px 2px 0 rgba(51,38,26,.3)}
+.lobby-sky{background:linear-gradient(180deg,#a9c8dc,#ece5cb 62%,#e3d5ae)}
+.platform-blue{background:radial-gradient(50% 50% at 50% 38%,#bcd6e8,var(--indigo) 62%,var(--indigo-deep));border:2.5px solid var(--ink-line)}
+.platform-red{background:radial-gradient(50% 50% at 50% 38%,#e8b09a,#d1503c 62%,var(--vermillion-deep));border:2.5px solid var(--ink-line)}
+.scanline-blue{background:var(--grain),linear-gradient(180deg,#efe3c6,#e3d5ae);background-size:180px 180px,100% 100%}
+
+/* ---------- 掣：紙片＋墨框 ---------- */
+.retro-btn{
+  border:2px solid var(--ink-line);border-radius:var(--hand-radius-sm)!important;
+  box-shadow:2px 3px 0 rgba(51,38,26,.4),inset 0 1px rgba(251,246,233,.5);
+  text-shadow:0 1px 1px rgba(51,38,26,.45);
+  filter:saturate(.86) sepia(.1);
+}
+.retro-btn:active{transform:translate(1px,2px);box-shadow:1px 1px 0 rgba(51,38,26,.4)}
+.fw-pregame .retro-btn{
+  border:2px solid var(--ink-line);border-radius:var(--hand-radius-sm)!important;
+  box-shadow:2px 3px 0 rgba(51,38,26,.4),inset 0 1px rgba(251,246,233,.55);
+}
+.fw-pregame .retro-btn:hover{transform:rotate(-.4deg) translateY(-1px);filter:saturate(.92) sepia(.08) brightness(1.03)}
+.fw-pregame .retro-btn:active{transform:translate(1px,2px);box-shadow:1px 1px 0 rgba(51,38,26,.4)}
+.fw-pregame .fw-cta{
+  background:linear-gradient(180deg,#d1503c,var(--vermillion) 52%,var(--vermillion-deep))!important;
+  border:2.5px solid var(--ink-line);letter-spacing:.14em;
+  font-family:var(--calligraphy);
+  box-shadow:3px 4px 0 rgba(51,38,26,.45),inset 0 1px rgba(251,246,233,.5);
+}
+.fw-pregame .fw-cta:active{box-shadow:1px 1px 0 rgba(51,38,26,.45)}
+.red-x{
+  background:linear-gradient(145deg,#d1503c,var(--vermillion-deep));
+  border:2px solid var(--ink-line);border-radius:22% 10% 20% 12%/12% 20% 10% 22%;
+  box-shadow:2px 2px 0 rgba(51,38,26,.4);transform:rotate(3deg);
+}
+.fw-pregame .red-x{width:32px;height:32px;border-radius:22% 10% 20% 12%/12% 20% 10% 22%;border:2px solid var(--ink-line);box-shadow:2px 2px 0 rgba(51,38,26,.4)}
+
+/* ---------- 國家／職業卡：剪紙卡 ---------- */
+.fw-nation{
+  border:2.5px solid var(--ink-line)!important;
+  border-radius:46% 54% 16px 18px/30% 34% 16px 18px;
+  filter:saturate(.8) sepia(.14);
+  box-shadow:3px 4px 0 rgba(51,38,26,.35)!important;
+}
+.fw-nation>span:first-child{
+  background:radial-gradient(circle at 38% 30%,rgba(251,246,233,.92),rgba(251,246,233,.45) 62%,rgba(251,246,233,.2));
+  border:2px solid rgba(51,38,26,.55);
+  box-shadow:1px 2px 0 rgba(51,38,26,.35);
+}
+.fw-nation[aria-checked="true"]{
+  outline:3px solid var(--vermillion);outline-offset:2px;filter:saturate(.88) sepia(.08);
+  box-shadow:4px 6px 0 rgba(51,38,26,.4)!important;
+}
+.fw-choice{
+  background:var(--grain),linear-gradient(180deg,rgba(251,246,233,.96),rgba(243,234,210,.95));
+  background-size:180px 180px,100% 100%;
+  border:2.5px solid var(--ink-line);
+  border-radius:58px 62px 18px 20px/42px 46px 18px 20px;
+  box-shadow:3px 4px 0 rgba(51,38,26,.3);
+}
+.fw-choice svg{
+  background:radial-gradient(circle at 50% 32%,#fbf6e9,#d8e4e2 72%);
+  border:1.8px solid rgba(74,56,38,.5);
+  box-shadow:inset 0 -8px 12px rgba(79,134,180,.2);
+  filter:saturate(.85) sepia(.1);
+}
+.fw-choice.bg-zinc-700{
+  background:var(--grain),linear-gradient(180deg,#fdf3d4,#f3e2ae)!important;
+  outline:3px solid var(--vermillion);outline-offset:2px;
+  box-shadow:4px 6px 0 rgba(51,38,26,.38);
+}
+.fw-choice.bg-zinc-700::after{
+  content:"選";width:1.9rem;height:1.9rem;
+  border:2px solid rgba(251,246,233,.7);border-radius:18% 8% 16% 10%/10% 16% 8% 18%;
+  background:linear-gradient(145deg,#d1503c,var(--vermillion-deep));
+  color:#fbf6e9;font-family:var(--calligraphy);font-size:.95rem;
+  box-shadow:2px 2px 0 rgba(51,38,26,.4);transform:rotate(5deg);
+}
+.fw-territory{border:2.5px solid var(--ink-line);border-radius:var(--hand-radius-sm);box-shadow:3px 4px 0 rgba(51,38,26,.3);filter:saturate(.85) sepia(.1)}
+.fw-input,.fw-name-input{
+  border:2px solid var(--ink-line)!important;border-radius:var(--hand-radius-sm);
+  background:#fdfaf0!important;color:var(--ink);
+  box-shadow:inset 0 2px 6px rgba(122,84,32,.16),2px 2px 0 rgba(51,38,26,.25);
+}
+.fw-input:focus,.fw-name-input:focus{outline:2.5px dashed var(--vermillion);outline-offset:2px;border-color:var(--ink-line)}
+.fw-footnote{color:var(--ink-soft);text-shadow:0 1px 0 rgba(251,246,233,.9)}
+.fw-pregame .fw-ult-row{background:linear-gradient(180deg,rgba(253,243,212,.95),rgba(243,226,174,.92))}
+.fw-ult-gate-btn{background:linear-gradient(180deg,#8a7a63,#65543c)!important}
+.fw-lobby-head .h-2\.5{border:2px solid var(--ink-line);background:rgba(74,56,38,.25);box-shadow:inset 0 2px 5px rgba(51,38,26,.35)}
+.fw-lobby-head .h-2\.5>div{background-image:repeating-linear-gradient(45deg,rgba(251,246,233,.35) 0 8px,transparent 8px 16px),linear-gradient(90deg,var(--indigo),#7a6aa8);box-shadow:none}
+
+/* ---------- 分頁／模式／下一步：紙籤 ---------- */
+.fw-tab{
+  border:2px solid var(--ink-line);border-radius:var(--hand-radius-sm);
+  background:var(--grain),linear-gradient(180deg,rgba(251,246,233,.92),rgba(243,234,210,.92));
+  background-size:180px 180px,100% 100%;
+  color:var(--ink-soft);box-shadow:2px 3px 0 rgba(51,38,26,.35);
+}
+.fw-tab-on{
+  background:linear-gradient(180deg,#d1503c,var(--vermillion) 55%,var(--vermillion-deep));
+  color:#fbf6e9;text-shadow:0 1px 2px rgba(90,20,10,.6);
+}
+.fw-tab-badge{background:#f3e2ae;color:var(--ink);border:1.5px solid var(--ink-line);border-radius:var(--hand-radius-sm)}
+.fw-step-dot{
+  border:2px solid var(--ink-line);border-radius:var(--hand-radius-sm);
+  background:rgba(251,246,233,.88);color:var(--ink-soft);box-shadow:2px 2px 0 rgba(51,38,26,.3);
+}
+.fw-step-on{background:linear-gradient(180deg,#d1503c,var(--vermillion-deep));color:#fbf6e9}
+.fw-step-line{background:repeating-linear-gradient(90deg,var(--ink-soft) 0 5px,transparent 5px 10px);height:2.5px}
+.fw-mode-btn{
+  border:2.5px solid var(--ink-line);border-radius:var(--hand-radius-sm);
+  background:var(--grain),linear-gradient(180deg,rgba(251,246,233,.95),rgba(243,234,210,.95));
+  background-size:180px 180px,100% 100%;
+  color:var(--ink-soft);box-shadow:2px 3px 0 rgba(51,38,26,.32);
+}
+.fw-mode-on{
+  background:linear-gradient(180deg,#e08a4a,#cf6a2e 55%,#a84e1e);
+  color:#fbf6e9;border-color:var(--ink-line);
+  box-shadow:3px 4px 0 rgba(51,38,26,.4);text-shadow:0 1px 2px rgba(90,40,5,.55);
+}
+.fw-next-bar,.fw-summary-bar{
+  border:2.5px solid var(--ink-line);border-radius:var(--hand-radius);
+  background:var(--grain),linear-gradient(180deg,rgba(251,246,233,.98),rgba(243,234,210,.98));
+  background-size:180px 180px,100% 100%;
+  box-shadow:3px 4px 0 rgba(51,38,26,.32),10px 14px 28px rgba(74,56,38,.28);
+}
+.fw-next-copy span,.fw-summary-copy span{color:var(--ink-soft)}
+.fw-next-btn{background:linear-gradient(180deg,#d1503c,var(--vermillion) 55%,var(--vermillion-deep));font-family:var(--calligraphy);letter-spacing:.12em}
+.fw-preview-row{
+  background:rgba(251,246,233,.75);border:1.8px dashed rgba(74,56,38,.55);
+  border-radius:var(--hand-radius-sm);color:var(--ink-soft);
+}
+.fw-pregame button:focus-visible{outline:2.5px dashed var(--vermillion);outline-offset:3px}
+.fw-pregame.fw-dialog{background:rgba(51,38,26,.45)}
+.fw-pregame.game-scroll::-webkit-scrollbar-thumb,.game-scroll::-webkit-scrollbar-thumb{
+  background:var(--ink-soft);border:1.5px solid var(--paper);border-radius:99px;
+}
+
+/* ---------- 戰鬥 HUD：墨洗紙牌（深墨底＋宣紙字，保可讀） ---------- */
+.fez-hp-plate,.fez-target-plate,.fez-build-bar,.fez-banner,.fez-timer,.fez-log{
+  background:var(--grain),linear-gradient(180deg,rgba(51,38,26,.88),rgba(38,28,18,.9));
+  background-size:180px 180px,100% 100%;
+  border:1.8px solid rgba(246,239,219,.8);border-radius:var(--hand-radius-sm);
+  box-shadow:2px 3px 0 rgba(30,20,10,.5),0 6px 16px rgba(30,20,10,.4);
+  color:#f6efdb;
+}
+.fez-target-plate{border-color:rgba(232,150,130,.9)}
+.fez-build-bar{border-color:rgba(243,226,174,.9)}
+.fez-banner{border-color:rgba(217,164,65,.85)}
+.fez-log{border:none;border-left:3.5px solid var(--vermillion);border-radius:0 var(--hand-radius-sm) var(--hand-radius-sm) 0}
+.fez-timer{font-style:normal;font-family:var(--calligraphy);letter-spacing:.06em}
+.fez-diamond{border:2px solid rgba(246,239,219,.9);box-shadow:1px 2px 0 rgba(30,20,10,.5);filter:saturate(.85) sepia(.1)}
+.fez-bar-shell{background:rgba(30,20,10,.85);box-shadow:inset 0 0 0 1.5px rgba(246,239,219,.55)}
+.fez-bar-fill{background-image:repeating-linear-gradient(90deg,transparent 0 12px,rgba(51,38,26,.35) 12px 14px),linear-gradient(180deg,rgba(251,246,233,.55),rgba(251,246,233,.08) 45%,rgba(51,38,26,.3))}
+.fez-hp-fill{background-image:repeating-linear-gradient(90deg,transparent 0 13px,rgba(51,38,26,.4) 13px 15px),linear-gradient(180deg,#a8c686,#6da34e 48%,#476b32)}
+.fez-icon-btn{
+  background:var(--grain),radial-gradient(90% 90% at 35% 28%,rgba(93,74,51,.92),rgba(38,28,18,.94) 70%);
+  background-size:180px 180px,100% 100%;
+  border:2px solid rgba(246,239,219,.85);
+  box-shadow:2px 3px 0 rgba(30,20,10,.5);
+}
+.fez-slot{
+  background:var(--grain),radial-gradient(100% 100% at 50% 30%,rgba(93,74,51,.94),rgba(38,28,18,.96) 78%);
+  background-size:180px 180px,100% 100%;
+  border:1.8px solid rgba(246,239,219,.8);border-radius:var(--hand-radius-sm);
+  box-shadow:2px 3px 0 rgba(30,20,10,.5);
+}
+.fez-slot-selected{outline:2.5px solid var(--vermillion);box-shadow:0 0 0 2px rgba(246,239,219,.7),2px 3px 0 rgba(30,20,10,.5)}
+.fez-skill{
+  border:3px solid var(--ink);
+  box-shadow:0 0 0 2.5px rgba(246,239,219,.92),3px 4px 0 rgba(30,20,10,.5);
+  filter:saturate(.88) sepia(.08);
+}
+.fez-skill .fez-skill-gloss{display:none}
+.fez-cd-num{font-style:normal;font-family:var(--calligraphy)}
+@keyframes fez-ready-pulse{
+  0%,to{box-shadow:0 0 0 2.5px rgba(246,239,219,.95),0 0 0 5px rgba(199,62,46,.75),3px 4px 0 rgba(30,20,10,.5)}
+  50%{box-shadow:0 0 0 2.5px #fbf6e9,0 0 0 8px rgba(199,62,46,.45),3px 4px 0 rgba(30,20,10,.5)}
+}
+.fez-joy-base{background:radial-gradient(90% 90% at 50% 40%,rgba(246,239,219,.22),rgba(51,38,26,.42) 74%);border:2px solid rgba(246,239,219,.8);box-shadow:inset 0 0 0 6px rgba(246,239,219,.1),2px 3px 0 rgba(30,20,10,.4)}
+.fez-joy-knob{background:var(--grain),radial-gradient(85% 85% at 36% 30%,#fbf6e9,#e9dcba 58%,#cbb98e);background-size:180px 180px,100% 100%;border:2px solid var(--ink-line);box-shadow:2px 3px 0 rgba(30,20,10,.45)}
+.fez-lowhp{box-shadow:inset 0 0 90px 34px rgba(160,44,32,.5)}
+.fw2-ult-ring{box-shadow:0 0 0 2.5px #f3e2ae,0 0 0 5px rgba(199,62,46,.7)}
+.fw2-dead{background:rgba(51,38,26,.32)}
+.anim-toast{
+  background:var(--grain),linear-gradient(180deg,rgba(51,38,26,.94),rgba(38,28,18,.95))!important;
+  background-size:180px 180px,100% 100%!important;
+  color:#f3e2ae!important;border:1.8px solid rgba(246,239,219,.8);
+  border-radius:var(--hand-radius-sm)!important;
+  box-shadow:2px 3px 0 rgba(30,20,10,.5)!important;
+}
+
+/* ---------- fw-plus：預覽間／設定／HUD 附加層 ---------- */
+#fw-plus-root{font-family:Tahoma,Verdana,"PingFang TC","PingFang HK","Microsoft JhengHei","Noto Sans TC",sans-serif}
+.fwp-modal{background:rgba(51,38,26,.5)}
+.fwp-panel{
+  border:2.5px solid var(--ink-line);border-radius:var(--hand-radius);
+  background:var(--grain),linear-gradient(180deg,#fbf6e9,#f3ead2);
+  background-size:180px 180px,100% 100%;
+  box-shadow:3px 4px 0 rgba(51,38,26,.3),12px 16px 34px rgba(51,38,26,.4);
+  color:var(--ink);
+}
+.fwp-title{font-family:var(--calligraphy);color:var(--ink);letter-spacing:.12em}
+.fwp-title::after{
+  content:"覽";display:inline-grid;place-items:center;width:1.7em;height:1.7em;
+  margin-left:.5em;vertical-align:.35em;font-size:.58em;color:#fbf6e9;
+  background:linear-gradient(145deg,#d1503c,var(--vermillion-deep));
+  border-radius:18% 8% 16% 10%/10% 16% 8% 18%;transform:rotate(4deg);
+  box-shadow:inset 0 0 0 2px rgba(251,246,233,.55),1px 2px 0 rgba(51,38,26,.35);
+}
+.fwp-close{
+  border:2px solid var(--ink-line);border-radius:22% 10% 20% 12%/12% 20% 10% 22%;
+  background:linear-gradient(145deg,#d1503c,var(--vermillion-deep));
+  box-shadow:2px 2px 0 rgba(51,38,26,.4);transform:rotate(3deg);
+}
+.fwp-sub,.fwp-note{color:var(--ink-soft)}
+.fwp-group>h3{font-family:var(--calligraphy);color:var(--indigo-deep);letter-spacing:.1em}
+.fwp-seg button,.fwp-toggle{
+  border:2px solid var(--ink-line);border-radius:var(--hand-radius-sm);
+  background:rgba(251,246,233,.9);color:var(--ink-soft);
+  box-shadow:2px 2px 0 rgba(51,38,26,.3);
+}
+.fwp-seg button.fwp-on{
+  background:linear-gradient(180deg,#e08a4a,#cf6a2e 55%,#a84e1e);
+  color:#fbf6e9;border-color:var(--ink-line);box-shadow:2px 3px 0 rgba(51,38,26,.4);
+}
+.fwp-chip{
+  border:2px solid var(--ink-line);border-radius:var(--hand-radius-sm);
+  background:linear-gradient(180deg,#7a6aa8,#5d4e8a);color:#fbf6e9;
+  box-shadow:2px 3px 0 rgba(51,38,26,.45);filter:saturate(.88) sepia(.08);
+}
+.fwp-chip.fwp-warn{background:linear-gradient(180deg,#d1503c,var(--vermillion-deep));box-shadow:2px 3px 0 rgba(51,38,26,.45)}
+.fwp-stage{
+  border:2.5px solid var(--ink-line);border-radius:var(--hand-radius-sm);
+  box-shadow:3px 4px 0 rgba(51,38,26,.3),inset 0 0 0 2px rgba(251,246,233,.6);
+  background:
+    radial-gradient(34% 18% at 16% 10%,rgba(251,246,233,.95) 0 55%,rgba(251,246,233,0) 72%),
+    radial-gradient(28% 15% at 84% 8%,rgba(251,246,233,.9) 0 55%,rgba(251,246,233,0) 72%),
+    linear-gradient(180deg,#a9c8dc 0%,#cfdde0 38%,#ece5cb 68%,#e3d5ae 100%);
+}
+.fwp-stage::after{background:radial-gradient(50% 50% at 50% 50%,rgba(251,246,233,.95),rgba(217,164,65,.4) 55%,rgba(217,164,65,0) 75%)}
+.fwp-stage-hint{background:rgba(51,38,26,.82);color:#f6efdb;border:1.5px solid rgba(246,239,219,.7);border-radius:var(--hand-radius-sm)}
+.fwp-zoomrow button{
+  border:2px solid var(--ink-line);border-radius:46% 54% 52% 48%/52% 46% 54% 48%;
+  background:linear-gradient(180deg,#88b4d8,var(--indigo-deep));color:#fbf6e9;
+  box-shadow:2px 2px 0 rgba(51,38,26,.4);
+}
+.fwp-zoomrow input[type=range]{accent-color:var(--vermillion)}
+.fwp-swatches button{border:2.5px solid var(--ink-line);border-radius:46% 54% 52% 48%/52% 46% 54% 48%;box-shadow:2px 2px 0 rgba(51,38,26,.35);filter:saturate(.82) sepia(.12)}
+.fwp-swatches button.fwp-on{outline:3px solid var(--vermillion);outline-offset:2px}
+.fwp-toggle .fwp-pill{background:#a89a7d;border:1.5px solid var(--ink-line);border-radius:var(--hand-radius-sm)}
+.fwp-toggle.fwp-on .fwp-pill{background:var(--moss)}
+.fwp-lamps{
+  background:var(--grain),linear-gradient(180deg,rgba(51,38,26,.86),rgba(38,28,18,.9));
+  background-size:180px 180px,100% 100%;
+  border:1.8px solid rgba(246,239,219,.75);border-radius:var(--hand-radius-sm);
+  box-shadow:2px 3px 0 rgba(30,20,10,.5);
+}
+.fwp-lamps-label{color:#f3e2ae}
+.fwp-lamp{background:rgba(246,239,219,.12);border-radius:var(--hand-radius-sm)}
+.fwp-lamp.fwp-ready{background:rgba(217,164,65,.4);box-shadow:inset 0 0 0 1.5px #f3e2ae}
+.fwp-lamp.fwp-ready .fwp-dot{background:var(--vermillion);box-shadow:0 0 0 2px rgba(246,239,219,.8)}
+.fwp-lamp-list{
+  background:var(--grain),linear-gradient(180deg,rgba(51,38,26,.95),rgba(38,28,18,.97));
+  background-size:180px 180px,100% 100%;
+  border:2px solid rgba(243,226,174,.85);border-radius:var(--hand-radius-sm);
+  box-shadow:3px 4px 0 rgba(30,20,10,.55);
+}
+.fwp-lamp-list h3{color:#f3e2ae;font-family:var(--calligraphy);letter-spacing:.1em}
+.fwp-arrow{
+  background:linear-gradient(180deg,#d1503c,var(--vermillion-deep));
+  border:2px solid rgba(246,239,219,.9);border-radius:var(--hand-radius-sm);
+  box-shadow:2px 3px 0 rgba(30,20,10,.5);
+}
+.fwp-recall-bar{
+  background:linear-gradient(180deg,rgba(53,100,140,.94),rgba(38,74,104,.96));
+  border:2px solid rgba(246,239,219,.85);border-radius:var(--hand-radius-sm);
+  color:#eef4f2;box-shadow:2px 3px 0 rgba(30,20,10,.5);
+}
+.fwp-chart-wrap{
+  background:var(--grain),linear-gradient(180deg,rgba(51,38,26,.9),rgba(38,28,18,.94));
+  background-size:180px 180px,100% 100%;
+  border:1.8px solid rgba(246,239,219,.6);border-radius:var(--hand-radius-sm);
+}
+.fwp-chart-wrap h3{color:#f3e2ae;font-family:var(--calligraphy);letter-spacing:.1em}
+
+@media (max-width:640px){
+  .fw-pregame .retro-panel{border-radius:var(--hand-radius)!important;border-width:2.5px}
+  .fw-choice{border-radius:48px 52px 16px 18px/36px 40px 16px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .fw-pennants span{animation:none}
+}
