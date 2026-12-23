@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#f3ead2" />
-    <meta name="description" content="FINAL WAR：大廳兩頁流程——第1頁揀國家、職業、技能（裝備預覽間喺職業旁，必須學基本攻擊先去到下一頁），第2頁直接揀模式、連線、開始遊戲（已揀摘要＋返回修改，房主自訂規則喺連線區）。五國國戰 25v25（場上各 15 人、後備 10 名）＋25 人闖關打Boss（小Boss→大Boss），最多 8 真人連線（國戰 4v4／闖關同一隊＋NPC 補滿）。每個職業四招技能開局 Lv0（上限 Lv5）＋大招 Lv1（上限 Lv3；角色 Lv8 先升 Lv2、Lv16 先升 Lv3），Lv1 有 4 技能點分配，角色最高 Lv20；採集水晶起箭塔／召喚獸／據點。四職業精細Q版角色（大眼雙高光、睫毛腮紅、分束頭髮同披風擺動、描邊平滑上色）配精細裝備：分層板甲同裙甲、疊層護肩鉚釘、盾面紋章金邊、皮甲縫線箭袋藥水瓶、長袍花邊魔法書、法杖寶石爪托、金屬拳套指節飾，金屬/皮革/布料/寶石材質分明；原本戰鬥視角同角色比例，距離LOD＋FPS自動降級＋分幀建模。技能特效：火焰斬擊、落雷、冰晶、黑洞、治療光柱、衝擊波。新功能：裝備近距離預覽間、基地受襲方向箭頭、回城傳送、房主自訂規則（長度／水晶／NPC／Raid難度，經房間廣播俾客人；客人未收到會顯示未同步，開局以房主設定為準）、左右手佈局鏡像＋掣大小、賽後戰局曲線、方向性音效提示。紙上荒野手繪紙感風格：宣紙底、水彩暈染、墨線描邊、撕紙邊、和紙膠紙標籤、朱紅印章；地形水彩平塗加等高線墨線同手繪道路河岸、河水靛藍水彩加白波紋筆觸、剪紙雲層、建築樹木剪紙層疊、Q版角色紙感 toon 上色加墨邊、技能特效水彩墨水飛濺。程序生成視覺升級（自家 PCG）：四張地圖地表按高度／坡度混合草地泥土岩石雪頂同峽谷岩層、天空漸層同霧效跟地圖主題、河流流光波紋＋河岸濕泥泡沫＋橋墩水花、樹木多層樹冠同草叢蘆葦石頭程序散佈（避開道路基地塔水晶橋）、六套技能元素粒子（火餘燼／冰碎片寒霧／雷電弧電圈／治療光粒／黑洞吸入粒子／衝擊波塵環）粒子池重用連 FPS 自動降級減粒子。特效試行：主掣金色邊框光束（下一步／開始遊戲只得一個 accent）、果凍按壓、揀國家職業朱紅印章「選」彈出、五國職業卡暖色聚光跟手指、水晶同技能點滑動數字、載入連線等待三粒水彩思考光球、技能冷卻完成輕彈加墨圈提示；五國卡同玩法設定掣改低光澤水彩平塗加紙紋墨線；隊友大招就緒燈已移除唔阻視野（大招同冷卻照舊）；UI 重疊修正：提示條移去底部唔遮玩法設定掣、戰鬥底部 HUD 同技能掣避開 Space 底欄、技能掣同揀中國家卡唔再疊住隔籬。唔使註冊，進度存喺自己部機。" />
+    <meta name="description" content="FINAL WAR：五國國戰 25v25（場上各 15 人、後備 10 名），最多 8 真人連線（4v4＋NPC 補滿），大廳兩頁——第1頁揀國家、職業、技能（裝備預覽間喺職業旁），第2頁揀敵國、連線、開始遊戲（領地支配權地圖、已揀摘要、房主自訂規則）。六職業 Quaternius CC0 真 GLB 模型連骨骼動畫（戰士／遊俠／魔導師／拳鬥士／盜賊／牧師），每職業四招技能＋大招，角色最高 Lv20。召喚獸：奇米拉（Quaternius Wolf 改色拼獅鬃、羊頭、蛇尾、翼）150 水晶跟隨作戰 60 秒，每方同時最多 3 隻；劣勢火龍——城堡血量餘下 10% 時可獻祭所有水晶同場上奇米拉召喚（每場每方一次，75 秒），大範圍錐形噴火加 4 秒持續燒傷，但無法直接殺死敵人（最低保留 1 血）、對建築零傷害，敵方電腦同箭塔優先攻擊火龍，敵方 NPC 劣勢都會召喚。環境模型化：Quaternius CC0 Nature／Medieval 模型實例化——多款樹木、岩石、草叢、花、岸邊石，城堡／箭塔／據點由中世紀牆身屋頂組裝，五國國色旗保留；水面河流保留水彩 shader。地圖面積約十倍（11384×7589），四張固定 seed 程序地形（不規則海岸、多湖水道、橋同淺灘、等高線高地），紙上荒野手繪紙感風格。自由視角拖動跟手指平滑旋轉、鬆手停定，靈敏度可喺暫停操作設定微調。唔使註冊，進度存喺自己部機。" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -15,7 +15,10 @@
     <link rel="stylesheet" href="assets/final-war.css" />
     <link rel="stylesheet" href="assets/fw-plus.css" />
     <link rel="stylesheet" href="assets/fw-paper.css" />
+    <link rel="stylesheet" href="assets/fw-territory.css" />
     <link rel="stylesheet" href="assets/fw-fx.css" />
+    <link rel="stylesheet" href="assets/fw-quaternius.css" />
+    <link rel="stylesheet" href="assets/fw-summons.css" />
     <style>
       * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
       html, body { margin: 0; height: 100%; }
@@ -74,6 +77,8 @@
       <p style="padding:1rem;text-align:center;font-weight:700">FINAL WAR 要開 JavaScript 先玩到。</p>
     </noscript>
     <script src="assets/final-war.js"></script>
+    <script src="assets/fw-quaternius.js"></script>
+    <script src="assets/fw-summons.js"></script>
     <script src="assets/fw-plus.js"></script>
     <script src="assets/fw-paper.js"></script>
     <script src="assets/fw-fx.js"></script>
